@@ -6,6 +6,8 @@ StylePrior-MOMENT studies how a general time-series foundation model can be adap
 
 **Current evidence:** see the [three-seed revision and verification instructions](revision/README.md). The matched adapter comparison does not show a consistent source-model advantage across datasets. STSA is optional, with mixed effects. The single-seed results and commands below are retained as historical context; use the revision entry point for the revised protocol.
 
+The current checkout omits seven historical seed-2025 pickle files because they contain trial-level labels and predictions. The [historical paper tables](paper_tables/) and [corrected single-seed statistics](results_corrected/styleprior_corrected_statistics.csv) remain available. Rebuilding those historical analyses requires authorized local copies of the corresponding inputs; the three-seed revision tables do not depend on the seven files. This change applies to the current tree, not to earlier commits.
+
 ## Method overview
 
 The framework has two stages:
@@ -149,7 +151,7 @@ The raw datasets are not redistributed in this repository. Obtain them from thei
 
 ## Running StylePrior-MOMENT
 
-The commands below describe the historical workflow and may overwrite tracked single-seed result files. Use a disposable copy if you need to run them. For new revision fits, use the [non-overwriting single-fold CLI](revision/README.md) instead.
+The commands below describe the historical workflow and may overwrite local single-seed result files. Use a disposable copy if you need to run them. For new revision fits, use the [non-overwriting single-fold CLI](revision/README.md) instead.
 
 ```bash
 python two_stage_training_multidataset.py --dataset APAVA
@@ -270,7 +272,7 @@ The earlier 1024-sample configuration was inconsistent with the cached 256-sampl
 | GraphSleepNet | 72.27 ± 8.27 | 55.97 ± 5.40 | 47.92 ± 5.67 |
 | MMCNN | 78.29 ± 6.93 | 63.76 ± 5.79 | 55.28 ± 5.48 |
 
-The canonical merged outputs are `results/graphsleepnet_SleepEDF_seed2025.pkl` and `results/mmcnn_SleepEDF_seed2025.pkl`.
+The historical merge writes `results/graphsleepnet_SleepEDF_seed2025.pkl` and `results/mmcnn_SleepEDF_seed2025.pkl` locally; neither file is distributed in the current checkout.
 
 Example shard and merge commands:
 
@@ -290,7 +292,7 @@ The single-seed ablation used all 20 Sleep-EDF folds and separated source-stage 
 
 STSA must remain disabled for all three source-only rows. The complete source model with STSA is reported as a separate deployment comparison. This distinction is important: an ablation that removes SCSN or HSE while leaving STSA active does not isolate the source-stage contribution.
 
-The table below comes from the archived seed-2025 files in `results_corrected/`. For the revised three-seed component and input comparisons, use [the ablation table](revision/tables/T2_sleep_ablation_inputs.tsv).
+The table below comes from the archived seed-2025 outputs formerly distributed in `results_corrected/`. For the revised three-seed component and input comparisons, use [the ablation table](revision/tables/T2_sleep_ablation_inputs.tsv).
 
 | Sleep-EDF variant | Accuracy | Balanced Accuracy | Macro-F1 |
 |---|---:|---:|---:|

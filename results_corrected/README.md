@@ -7,7 +7,9 @@ protocol. Every validation or test subject embedding is initialized from the
 current mean of the source-training subject embeddings immediately before the
 corresponding evaluation pass.
 
-## Archived outputs
+## Historical inputs and retained statistics
+
+The five pickle files listed below contain trial-level outputs and are no longer included in the current checkout. The statistics CSV and summary tables remain unchanged.
 
 - `ss_moment_APAVA_seed2025.pkl`: five cross-subject folds.
 - `ss_moment_SleepEDF_seed2025.pkl`: 20 LOSO folds.
