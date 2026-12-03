@@ -1,0 +1,16 @@
+# These exact LF bytes identify the archived source and model configuration.
+# Preserve them even when a checkout is copied from Windows to the Linux host.
+/two_stage_training_multidataset.py text eol=lf
+/moment_internal_baselines_multidataset.py text eol=lf
+/ablation_sleepedf.py text eol=lf
+/experiment_protocol.py text eol=lf
+/preprocessing.py text eol=lf
+/preprocessing_sleepedf.py text eol=lf
+/preprocessing_refed.py text eol=lf
+/utils.py text eol=lf
+/count_trainable_params.py text eol=lf
+/validate_revised_experiment_code.py text eol=lf
+/MoE_moment/momentfm/models/SS_MOMENT.py text eol=lf
+/MoE_moment/momentfm/models/layers/SA_MoE.py text eol=lf
+/MoE_moment/momentfm/models/layers/SA_MoE_components.py text eol=lf
+/MOMENT-1-small/config.json text eol=lf

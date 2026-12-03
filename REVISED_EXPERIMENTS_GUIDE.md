@@ -1,6 +1,6 @@
-# Corrected experiment rerun
+# Historical single-seed rerun guide
 
-This update is based on repository commit `ef085c3`.
+This guide documents the seed-2025 embedding correction based on commit `ef085c3`. For the current three-seed fits, matched adapter and diagnostic evaluations, use the [revision instructions](revision/README.md), not the ten-GPU launcher below.
 
 ## What changed
 

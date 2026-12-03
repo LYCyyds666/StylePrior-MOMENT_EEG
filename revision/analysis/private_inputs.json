@@ -1,0 +1,7 @@
+{
+ "fold_scores.tsv": "9bf6532f6b16e66fee86cefc6709151a0cac597812cc34946a19b560b7353fcb",
+ "subject_scores.tsv": "998c279bc959b0fd022aec2283d894fe31c0510441250507c9dc3b572154903f",
+ "STSA_reliability_folds.tsv": "60a982f35306603fb119a286bd110113c6ef811eefe6630383c86a31e261212a",
+ "style_class_conditioned.tsv": "cbf2216d52502e2683fdecdeb70e4fbddc87d396ae41ed87f86b97645973a41c",
+ "routing_stability.tsv": "60f24a818e792f044c7905a2ff36b9721885d0c3a5f99661a08c323d553a2704"
+}

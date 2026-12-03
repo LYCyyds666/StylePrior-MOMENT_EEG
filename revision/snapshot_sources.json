@@ -11,5 +11,12 @@
  "eval_archive": "92c81c2861fc6ef212a9dcdf23f8ccb26bc270e97e20c467e26518f939f1bfe0",
  "training_snapshot_parent": "2ed3d893d85ed12c9f4d15442fddffc12b28a4dab78f34f523d43f92617c3a36",
  "supplement": "23fc39fffe222899b3eef85648f9d287b4da1bd292ea11795aa5237b89071d90",
- "routing_export": "819a36ec9918a0c22299d8ca6e6dab94e4e27cad363cc48f127f856cdbae86bb"
+ "routing_export": "819a36ec9918a0c22299d8ca6e6dab94e4e27cad363cc48f127f856cdbae86bb",
+ "supplement_execution_archive": "952ab413062bb6f301a171aaf8b0f3ec17a462cb9510b662dcd094c7924c9815",
+ "analysis_code_origin": {
+  "supplement_execution_archive:protocol.py": "c01edb9c77db8925db88c569a6978f24fda64e6f6313a8ea788f8653b847e8d7",
+  "eval_archive:isolation.py": "ebcc4eb63c3d790efa680cfd1c3efdadac8ba374b82017caab6693b9de11494c",
+  "final_cpu_bundle:assemble.py": "72d72272a83b1dc7be777f54a9bf9f2f9884ded77c93f26c31b747d3e1680e78",
+  "final_cpu_bundle:finish_routing.py": "ac5605ba670216e1ef90b557e76d7f001a874d4c005f6794dadbe46253e0c1f1"
+ }
 }

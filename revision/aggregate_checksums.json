@@ -1,0 +1,21 @@
+{
+  "analysis/efficiency.json": "7501f97cae140078cc1c5d27f4637972e571ea9d859c2c727c59ec5c87a38a4a",
+  "analysis/private_inputs.json": "ef1367d50ae2298e4482e1c91e2f18aa3eee4888e1a827a1fcd00a0a0be883b9",
+  "experiments.tsv": "fc3d90bfceefddf7186f7ef584acc5bfe58bfeb1077e6e9017876365ef38d7f1",
+  "replay_summary.json": "1302748d5ab9fc10c3188cac591fe0d5901899fe4fdd664bd5a9b208ebdf0c8c",
+  "tables/T1_same_backbone.tsv": "70750d6b2bd16d67630c181caf8b62d0a2bec9170508b5e9c41afafe51936e66",
+  "tables/T2_sleep_ablation_inputs.tsv": "4b73beba08c13317ef0d0d0a030cdbef5fd47999f20fa8d17dcfe49f75e0508b",
+  "tables/T3_STSA.tsv": "aed1e03bfe5e27be92272d6dcbd7431d2b860d569fa3e63ef6f3665a71d0fb41",
+  "tables/T4_paired_contrasts.tsv": "1424e4701ba50dffbdadd6cf9d64fe5fd8bc6a9d40b3b4dd7444f95a4074babe",
+  "tables/T5_subject_changes.tsv": "e65af39ed47afe9d44cdfda3975141a2155cd096d20f731375e3e4fdf641b660",
+  "tables/T6_STSA_reliability.tsv": "f37d04ada2d59d41a8450a6b5240cde4f7ded5c3c24e7a0b84b854dce63a418c",
+  "tables/T7_efficiency.tsv": "1a674295d77b7dd72f84202dbaeffde29e49462107e45bf6e8f91a8b2da2d8e2",
+  "tables/T8_style.tsv": "95799637843f940d7133665a10d9629d84ba51a0b63dbc97584f31cec6a67de0",
+  "tables/T9_experts.tsv": "a40e17db54d645ee919b59337f473eaa2b84c0b075e21a7bd3d2e49fa3e93dd7",
+  "tables/T10_routing.tsv": "d97187cf5193317766ca9717e38cb8dea622ff622d89071617770a1365a1a24e",
+  "tables/adapter_capacity.tsv": "05ab0c0e47018b08cdedd5629a49162238b7aee0510d5972c374d0197d051a05",
+  "tables/between_fold_variation.tsv": "d73bad762dab09c1b8623fa2b294c7b61c5b09ce5740a1aac5dd277893c0098f",
+  "tables/seed_means.tsv": "acd292a5cd9fdb50d39664da711f26174d6ca85f97e1f2e0824020c25bfd61d1",
+  "tables/style_by_class.tsv": "fdd84c62a78c5dba14d6103b917791db634b310f9d31f79a92819f14385ded43",
+  "tables/routing_by_seed.tsv": "75ba7f99313bb952d74996f9d055daa69ab515b1173e274a8910c3726766cf7d"
+}

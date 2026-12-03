@@ -1,0 +1,4 @@
+dataset	n_audited_fits	sa_moe_trainable	adapter_trainable	adapter_minus_sa_moe	relative_difference	adapter_hidden_width	verified_blocks	classifier_head_trainable
+APAVA	15	10730247	10729674	-573	-0.00005340044828416879	1305	8	16386
+REFED	96	10734855	10737874	3019	0.0002812334214108425	1306	8	16386
+SleepEDF	60	10753290	10754253	963	0.00008955398766330447	1305	8	40965

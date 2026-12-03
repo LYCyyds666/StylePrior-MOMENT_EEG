@@ -1,6 +1,8 @@
 """Run one explicitly selected fold from the repository root (Linux/CUDA)."""
 import argparse
+import contextlib
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -11,8 +13,20 @@ def main():
     parser.add_argument('--seed', type=int, choices=[2025,2026,2027], required=True)
     parser.add_argument('--fold', type=int, required=True)
     parser.add_argument('--out', type=Path, required=True, help='New directory for this fold; never reused')
-    parser.add_argument('--study-source', type=Path, help='Evaluate an existing source fold and its stored predictions instead of training')
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument('--study-source', type=Path, help='Study an existing source fit; no training')
+    action.add_argument('--profile-fit', type=Path, help='Profile one existing method on an otherwise idle GPU, seed 2025 fold 0')
+    action.add_argument('--make-reference', type=Path, help='Produce an independent same-device reference for an exact historical source fit')
+    parser.add_argument('--current-device-reference', type=Path, help='Use a prior --make-reference output for supplementary study/profile; never replaces the historical gate')
     a = parser.parse_args()
+    if (a.current_device_reference is not None and a.study_source is None and a.profile_fit is None):
+        parser.error('--current-device-reference needs --study-source or --profile-fit')
+    if a.study_source is not None and a.mode != 'source':
+        parser.error('--study-source needs --mode source')
+    if a.profile_fit is not None and ((a.seed, a.fold) != (2025, 0) or a.mode not in ('source','adapter','linear','lora','full')):
+        parser.error('The efficiency panel is limited to the five main methods, seed 2025 fold 0')
+    if (a.make_reference is not None or a.current_device_reference is not None) and (a.mode, a.seed, a.fold) != ('source', 2025, 0):
+        parser.error('The supplementary replay protocol applies only to the three seed 2025 fold 0 source fits')
     import source_engine as e
     root = Path.cwd().resolve()
     a.project = str(root)
@@ -32,18 +46,31 @@ def main():
     out.mkdir(parents=True,exist_ok=False)
     a.smoke=False
     a.case_dir=str(out)
-    if a.study_source is not None:
+    fit = a.study_source or a.profile_fit or a.make_reference
+    if fit is not None:
         import evaluate
-        folder=a.study_source.resolve(strict=True)
-        report=json.loads((folder/'case_report.json').read_text())
-        if a.mode!='source' or report['status']!='FULL_SINGLE_FOLD_PASS' or report['dataset']!=a.dataset or report['mode']!='source' or report['fold_index_zero_based']!=a.fold or report['training']['seed']!=a.seed:
-            raise ValueError('Not the requested full source fit')
-        checkpoint=folder/'selected_checkpoint.pt'
-        ck=report['training']['checkpoint']
-        if ck['path']!=checkpoint.name or ck['sha256']!=e.digest(checkpoint) or ck['bytes']!=checkpoint.stat().st_size:
-            raise ValueError('Checkpoint differs from recorded fit')
-        record=dict(task=[a.dataset,'source',a.seed,a.fold],checkpoint_record=ck)
-        evaluate.study(root,record,folder,out)
+        import replay_endpoints as endpoints
+        folder = fit.resolve(strict=True)
+        task = (a.dataset, a.mode, a.seed, a.fold)
+        record = endpoints.fit_record(task, folder)
+        if a.make_reference is not None or a.current_device_reference is not None:
+            endpoints.check_archive(root,record,folder)
+        if a.make_reference is not None:
+            endpoints.reference(root,record,folder,out)
+            return 0
+        gate = (endpoints.independent_replay(record,folder,a.current_device_reference.resolve(strict=True),out)
+                if a.current_device_reference is not None else contextlib.nullcontext())
+        with gate:
+            if a.profile_fit is not None:
+                evaluate.profile(root,a.dataset,{task:record},{task:folder},out,a.mode)
+            else:
+                # All three 2025 fold-1 studies were the independent STSA pilot
+                # after the historical fold-0 holds; fold 0 is checked in study().
+                os.environ['STYLEPRIOR_REFERENCE'] = '1' if (a.seed, a.fold) == (2025, 1) else '0'
+                evaluate.study(root,record,folder,out)
+                if a.current_device_reference is not None:
+                    endpoints.require(evaluate.js(out/'details.json')['original_reference']['samples'] == 128,
+                                      'original STSA reference not validated')
         return 0
     if a.mode=='adapter':
         import adapter_engine

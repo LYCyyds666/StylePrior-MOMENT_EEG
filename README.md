@@ -66,7 +66,7 @@ The main files are organized as follows:
 └── MOMENT-1-small/
 ```
 
-`two_stage_training_multidataset.py` is the main entry point. It trains the source model and, when enabled, evaluates STSA using the same subject-disjoint fold definitions.
+For the three-seed revision, start with the [single-fold runner and evidence index](revision/README.md). The original entry point, `two_stage_training_multidataset.py`, trains the source model and can evaluate STSA on the same subject-disjoint splits.
 
 ## Environment
 
@@ -114,7 +114,7 @@ The experiments use three datasets:
 | Dataset | Task | Subjects | Evaluation |
 |---|---|---:|---|
 | APAVA | Alzheimer's disease vs. healthy control | 23 | 5-fold cross-subject |
-| Sleep-EDF | Wake/N1/N2/N3/REM sleep staging | 20 | 20-fold LOSO |
+| Sleep-EDF | Wake/N1/N2/N3/REM classification from the central one second of each scored 30-second epoch | 20 | 20-fold LOSO |
 | REFED | EEG-only binary valence classification | 32 | 32-fold LOSO |
 
 Preprocess Sleep-EDF from the original PSG EDF files:
@@ -145,11 +145,11 @@ datasets/
 
 APAVA loading and five-fold subject splits are implemented in `preprocessing.py`. Processed APAVA folds are cached under `./cache` by default.
 
-The datasets are not redistributed in this repository. Download them from their original providers and follow their access and usage conditions. The preprocessing code converts the inputs used by StylePrior-MOMENT to 16 channels, 256 Hz, and 256 samples per example. The cached Sleep-EDF array has shape `(n_epochs, 16, 256)`. The reported Sleep-EDF configurations of GraphSleepNet, SalientSleepNet, and MMCNN therefore use `seq_len=256`; no hidden padding or 1024-sample reconstruction is applied.
+The raw datasets are not redistributed in this repository. Obtain them from their original providers and follow their access and usage conditions. The default model inputs have 16 channels, 256 Hz, and 256 samples per example. In Sleep-EDF, the two recorded EEG derivations are repeated to form those 16 inputs; repetition adds no spatial information. The [revised input comparison](revision/tables/T2_sleep_ablation_inputs.tsv) includes the original two-channel representation. The archived GraphSleepNet, SalientSleepNet, and MMCNN configurations likewise use 256-sample Sleep-EDF excerpts, not reconstructed 1024-sample epochs.
 
 ## Running StylePrior-MOMENT
 
-Run the main experiment from the repository root:
+The commands below describe the historical workflow and may overwrite tracked single-seed result files. Use a disposable copy if you need to run them. For new revision fits, use the [non-overwriting single-fold CLI](revision/README.md) instead.
 
 ```bash
 python two_stage_training_multidataset.py --dataset APAVA
@@ -280,9 +280,9 @@ Example shard and merge commands:
     python merge_sleepedf_baseline_shards.py \
       --input_dir ./results_parallel_seq256 \
       --result_dir ./results
-## Ablation study
+## Historical single-seed ablation
 
-The publication-level ablation uses all 20 Sleep-EDF folds and separates source-stage components from STSA. The source-only comparison contains:
+The single-seed ablation used all 20 Sleep-EDF folds and separated source-stage components from STSA. Its source-only comparison included:
 
 - complete SA-MoE;
 - source model without Subject-Conditioned Style Normalization (SCSN);
@@ -290,7 +290,7 @@ The publication-level ablation uses all 20 Sleep-EDF folds and separates source-
 
 STSA must remain disabled for all three source-only rows. The complete source model with STSA is reported as a separate deployment comparison. This distinction is important: an ablation that removes SCSN or HSE while leaving STSA active does not isolate the source-stage contribution.
 
-Use `ablation_sleepedf.py --help` to check the options provided by the checked-out version. The corrected fold-level results in `results_corrected/` are the canonical values used in the revised manuscript.
+The table below comes from the archived seed-2025 files in `results_corrected/`. For the revised three-seed component and input comparisons, use [the ablation table](revision/tables/T2_sleep_ablation_inputs.tsv).
 
 | Sleep-EDF variant | Accuracy | Balanced Accuracy | Macro-F1 |
 |---|---:|---:|---:|
@@ -323,7 +323,7 @@ Values below are mean ± standard deviation over subject-disjoint folds.
 | REFED | StylePrior-MOMENT (source) | 71.48 ± 6.19 | 50.62 ± 1.26 | 48.43 ± 2.56 |
 | REFED | StylePrior-MOMENT + STSA | 68.58 ± 5.83 | 50.69 ± 1.68 | 49.60 ± 2.35 |
 
-The controlled same-backbone comparison favors source-trained StylePrior-MOMENT on balanced accuracy and macro-F1. The broader ranking remains metric and task dependent: CBraMod is strongest in APAVA accuracy and macro-F1, while MMCNN leads the class-balanced Sleep-EDF metrics and REFED balanced accuracy.
+In the archived seed-2025 comparison, the source model had higher mean balanced accuracy and macro-F1 than linear probing, LoRA and full fine-tuning on each dataset. That comparison did not include a parameter-matched adapter; the [three-seed comparison](revision/tables/T1_same_backbone.tsv) does, and shows no consistent source-model advantage over it. Results for external architectures are context, not a controlled ranking.
 
 Two-sided paired Wilcoxon signed-rank tests with Holm correction are reported for Sleep-EDF and REFED. APAVA is kept descriptive because it has only five fold-level observations. Neither the source-only SCSN nor HSE comparison on Sleep-EDF is significant after correction.
 
@@ -365,7 +365,7 @@ python count_trainable_params.py \
   --out ./paper_tables/param_efficiency.csv
 ```
 
-Regenerate the manuscript-facing metric tables after replacing result files:
+To regenerate the historical single-seed tables (not the revision tables):
 
     python regenerate_main_paper_tables.py
 To inspect a directory of serialized experiment outputs without rerunning training:
@@ -376,9 +376,9 @@ python aggregate_pkl_results.py \
   --out results_summary.csv
 ```
 
-## Reproducibility settings
+## Historical single-seed settings
 
-The manuscript results use:
+The archived single-seed runs used:
 
 | Setting | Value |
 |---|---:|
@@ -400,18 +400,18 @@ The manuscript results use:
 | STSA batch size | 64 |
 | STSA steps per batch | 1 |
 
-The reported standard deviations measure variation across held-out-subject folds. All optimization runs use one random seed.
+In the historical results above, standard deviations measure variation across held-out folds at one training seed. The [revision](revision/README.md) keeps the splits fixed and reports both [variation across training seeds](revision/tables/seed_means.tsv) and [variation across folds](revision/tables/between_fold_variation.tsv).
 
 ## Known limitations
 
-- Training stochasticity has not been evaluated over multiple seeds.
-- Runtime, peak memory, throughput, and energy use have not been benchmarked.
+- The revised controlled comparison uses three training seeds on fixed subject splits; these are not independent replications on new cohorts.
+- The [efficiency measurements](revision/tables/T7_efficiency.tsv) report latency, throughput and peak memory at batch size 32 on one hardware configuration. They do not measure energy use or end-to-end clinical deployment.
 - The source-only component ablation is limited to Sleep-EDF.
 - STSA is sensitive to the target stream and should not be assumed to improve every dataset.
 
 ## Citation
 
-The manuscript is being prepared for journal submission. A complete BibTeX entry will be added after a public preprint or final publication becomes available.
+This repository accompanies the manuscript named above; it does not give a final publication citation.
 
 ## Contact
 

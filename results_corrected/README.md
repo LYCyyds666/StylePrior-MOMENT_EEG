@@ -1,11 +1,13 @@
-# Corrected StylePrior-MOMENT results
+# Historical single-seed results (seed 2025)
+
+This directory preserves the earlier unseen-subject embedding correction. Its tables are not the current three-seed results. See the [revision evidence and protocol](../revision/README.md) for the later batch/channel alignment fix, matched adapter and multi-seed comparisons.
 
 These files were generated after correcting the unseen-subject embedding
 protocol. Every validation or test subject embedding is initialized from the
 current mean of the source-training subject embeddings immediately before the
 corresponding evaluation pass.
 
-## Canonical outputs
+## Archived outputs
 
 - `ss_moment_APAVA_seed2025.pkl`: five cross-subject folds.
 - `ss_moment_SleepEDF_seed2025.pkl`: 20 LOSO folds.
@@ -15,7 +17,7 @@ corresponding evaluation pass.
 - `ablation_sleepedf_wo_hse_source_only_seed2025.pkl`: 20 source-only LOSO
   folds without HSE.
 - `styleprior_corrected_statistics.csv`: paired Wilcoxon tests and Holm-adjusted
-  p-values used in the revised manuscript.
+  p-values from this single-seed analysis.
 
 Each main result file contains source metrics, STSA metrics, fold-level
 records, and aggregated routing analysis. The raw datasets and model
