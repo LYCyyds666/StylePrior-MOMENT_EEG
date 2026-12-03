@@ -333,10 +333,13 @@ Two-sided paired Wilcoxon signed-rank tests with Holm correction are reported fo
 
 Source-model test evaluation records per-layer router probabilities, top-1 and
 top-k expert utilization, raw and normalized routing entropy, and
-subject/class expert counts. The corrected exports are stored in
-`routing_analysis/`.
+subject/class expert counts. For APAVA, SleepEDF and REFED, the [public routing exports](routing_analysis/)
+retain the three class-level tables and the three layer-level tables. The three
+historical heatmap tables indexed by individual subject are kept offline, not in
+the current checkout. The [three-seed routing comparison](revision/tables/T10_routing.tsv)
+uses separate cross-seed summaries; none of the revision tables (T1–T10) requires those three CSVs.
 
-Regenerate the CSV files and optional per-dataset plots with:
+With authorized historical inputs, regenerate the CSVs and optional plots locally:
 
 ```bash
 for dataset in APAVA SleepEDF REFED; do
