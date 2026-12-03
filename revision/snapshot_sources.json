@@ -1,0 +1,15 @@
+{
+ "code_origin": {
+  "source_engine.py": "e92ba6373cb4540223386121b82caa07c630f50feb82f8403377e1e5c2290885",
+  "kernel.py": "5e0b7adee116ab3a06d41bdd22b30596a7dab847d5f48d3a12493d6f94edd066",
+  "evaluate.py": "e2d523f3390b74583fd5a57b999e587f3b9bc7b8d70602aa6080241aa43310d3",
+  "summary_eval.py": "4c5bde1687a8127242b322f3bdd60184532ce0ecd46871168d7f842d779e02d4",
+  "adapter_engine.py": "106f3a4cb066505e4563c47e63ea23b975cc751a7413f281528c6bf890ddea5f",
+  "preflight_helper.py": "9b7e7fb4079be55b5880f48ae6e9ba90c6381cd46fa68856741c198ee50e55ac"
+ },
+ "variant_origin": "99407b78e969320d61516f2e923c688b945b34600b58e4011137f248ddd37b01",
+ "eval_archive": "92c81c2861fc6ef212a9dcdf23f8ccb26bc270e97e20c467e26518f939f1bfe0",
+ "training_snapshot_parent": "2ed3d893d85ed12c9f4d15442fddffc12b28a4dab78f34f523d43f92617c3a36",
+ "supplement": "23fc39fffe222899b3eef85648f9d287b4da1bd292ea11795aa5237b89071d90",
+ "routing_export": "819a36ec9918a0c22299d8ca6e6dab94e4e27cad363cc48f127f856cdbae86bb"
+}

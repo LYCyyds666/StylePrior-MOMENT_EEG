@@ -622,6 +622,13 @@ class SageStreamPipeline:
             }
         else:
             moment_config = config_dict
+
+        # Respect the experiment's explicit input configuration in both checkpoint
+        # formats. Do not mutate the checkpoint config or its architecture fields.
+        moment_config = dict(moment_config)
+        for key in ('seq_len', 'n_channels', 'add_positional_embedding'):
+            if key in kwargs:
+                moment_config[key] = kwargs[key]
         
         from momentfm.utils.utils import NamespaceWithDefaults
         config = NamespaceWithDefaults(**moment_config)

@@ -4,7 +4,7 @@ Code and experiment records for **StylePrior-MOMENT: Style-Aware Adaptation of T
 
 StylePrior-MOMENT studies how a general time-series foundation model can be adapted to EEG recorded from unseen subjects. The source-stage method freezes MOMENT-1-small and trains a Style-Adaptive Mixture-of-Experts (SA-MoE) module together with the classifier. The repository also includes Spatio-Temporal Style Adaptation (STSA), an optional batch-wise test-time procedure that updates a small target style adapter on an unlabeled subject stream.
 
-The experimental evidence supports SA-MoE as the main adaptation mechanism. STSA is not treated as a universally improving component: it helps on APAVA, changes the class-balanced REFED metrics only slightly, and reduces performance on Sleep-EDF.
+**Current evidence:** see the [three-seed revision and verification instructions](revision/README.md). The matched adapter comparison does not show a consistent source-model advantage across datasets. STSA is optional, with mixed effects. The single-seed results and commands below are retained as historical context; use the revision entry point for the revised protocol.
 
 ## Method overview
 
@@ -301,7 +301,7 @@ Use `ablation_sleepedf.py --help` to check the options provided by the checked-o
 
 Neither source-component difference remains significant after Holm correction (all adjusted p ≥ 0.2174). The fold-wise evidence therefore does not establish a statistically separable contribution for SCSN or HSE alone.
 
-## Main results
+## Historical single-seed results (not the revision tables)
 
 Values below are mean ± standard deviation over subject-disjoint folds.
 

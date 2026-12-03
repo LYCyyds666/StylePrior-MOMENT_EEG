@@ -1,0 +1,22 @@
+[
+ {
+  "path": "MOMENT-1-small/config.json",
+  "bytes": 947,
+  "sha256": "6456b8e6f017323e8ef372c338c993380e246cb6291ffb8ca21fe7dfc53d0a6f"
+ },
+ {
+  "path": "MOMENT-1-small/pytorch_model.bin",
+  "bytes": 151641697,
+  "sha256": "90c566d82684b1136e0e4ea6ad15c9f7c94c65d8939704dcea7904caea8895b8"
+ },
+ {
+  "path": "MOMENT-1-small-hf/config.json",
+  "bytes": 947,
+  "sha256": "6456b8e6f017323e8ef372c338c993380e246cb6291ffb8ca21fe7dfc53d0a6f"
+ },
+ {
+  "path": "MOMENT-1-small-hf/pytorch_model.bin",
+  "bytes": 151641697,
+  "sha256": "90c566d82684b1136e0e4ea6ad15c9f7c94c65d8939704dcea7904caea8895b8"
+ }
+]

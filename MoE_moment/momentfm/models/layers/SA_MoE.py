@@ -397,8 +397,14 @@ class SA_MoE(nn.Module):
             return output
 
     def _apply_style_alignment(self,hidden_states,gamma,beta,actual_batch_size,channels_times_batch,seq_len,d_model):
-        hidden_states_4d = hidden_states.view(self.num_channels, actual_batch_size, seq_len, d_model)
-        hidden_states_4d = hidden_states_4d.permute(1, 0, 2, 3)
+        # The encoder flattens [batch, channel, patch, feature] in batch-major order.
+        # Keep the same order when applying each subject/channel's style parameters.
+        if channels_times_batch != actual_batch_size * self.num_channels:
+            raise ValueError("Flattened feature count does not match batch * channels")
+        expected_style_shape = (actual_batch_size, self.num_channels, d_model)
+        if tuple(gamma.shape) != expected_style_shape or tuple(beta.shape) != expected_style_shape:
+            raise ValueError("Style parameters must have shape [batch, channels, features]")
+        hidden_states_4d = hidden_states.reshape(actual_batch_size, self.num_channels, seq_len, d_model)
 
         B, C, S, feat_dim = hidden_states_4d.shape
         h_to_norm = hidden_states_4d.contiguous().view(B * C, S, feat_dim)
@@ -412,8 +418,9 @@ class SA_MoE(nn.Module):
 
         aligned_features_4d = h_norm * gamma_expanded + beta_expanded
 
-        aligned_features_4d = aligned_features_4d.permute(1, 0, 2, 3)
-        aligned_features = aligned_features_4d.contiguous().view(channels_times_batch, seq_len, d_model)
+        # InstanceNorm's transpose can retain feature-major strides; downstream
+        # routing/expert code uses view(), so return a contiguous batch-major tensor.
+        aligned_features = aligned_features_4d.reshape(channels_times_batch, seq_len, d_model).contiguous()
 
         return aligned_features
 

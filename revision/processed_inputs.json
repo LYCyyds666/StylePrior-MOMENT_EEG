@@ -1,0 +1,138 @@
+{
+ "APAVA": [
+  {
+   "path": "datasets/APAVA/Feature/feature_01.npy",
+   "bytes": 10322048,
+   "sha256": "65b2d6bb23add31bbb67f722ab70347a1d3d4cfd8768c829714e545652cc4bac"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_02.npy",
+   "bytes": 7372928,
+   "sha256": "2b4c98161c60e4447a0927d421bb501b7d5f4b5d2bdc6066af3a19b9acdd63f7"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_03.npy",
+   "bytes": 2949248,
+   "sha256": "d2bdf3639404074691faf8b731fdf8854ba503ff68bb83f7657bade3da88001f"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_04.npy",
+   "bytes": 9732224,
+   "sha256": "b196f6d81664019473e2eac29116f2a542cad11befc63aabf8e43a607693af82"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_05.npy",
+   "bytes": 295040,
+   "sha256": "a786510d791e17155da91d49ae3fa364c76ff93c385453202f709da97b7f4212"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_06.npy",
+   "bytes": 6488192,
+   "sha256": "cc6b41a6e5034c29fd44a013b03ff5c9a31ac29ae18a76965a8579e2fa3cea41"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_07.npy",
+   "bytes": 884864,
+   "sha256": "16c6b5e82e8ac5072754b6e50e96231a1bbc690b386943f89d2b02b8fffeef21"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_08.npy",
+   "bytes": 9437312,
+   "sha256": "07feac0c6d27781910cfd259bebf971df467f6f041f9b9126aa389024287ac59"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_09.npy",
+   "bytes": 5308544,
+   "sha256": "d3cb8c808aadb977bdf8c008b19befc28e4389503e46719193d57847ab2bf58a"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_10.npy",
+   "bytes": 11206784,
+   "sha256": "8e00a15b0a26c868bb32d9075ac6273762f91283b495d3f8cc2bdf98bb261e74"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_11.npy",
+   "bytes": 13860992,
+   "sha256": "4de6b35da2c736db9c4d783a1d1ef08c1bf1d113fe3c97f39f82abe68c1d99c2"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_12.npy",
+   "bytes": 10911872,
+   "sha256": "35e7e0ffb61375a6a70584d39fbfc4aa482228c3ac677b0ec4a43cbb4fc3d253"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_13.npy",
+   "bytes": 8552576,
+   "sha256": "784176daad792d77cc2818bdc509af4ed231c50f667f3ab3b990b8ad404ab060"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_14.npy",
+   "bytes": 11501696,
+   "sha256": "59a78cea1d682221aa1223d98d3a267cf7941025557715f8d6c294026e0af502"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_15.npy",
+   "bytes": 13566080,
+   "sha256": "ac2511addb68c9ec61c39bf5d054761861c8b69896f7aad2c4f504543a535e0d"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_16.npy",
+   "bytes": 8257664,
+   "sha256": "33b7f8feca54cb6ff447622cafdaed40e54fcec65810f83843c1aa9e64926b44"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_17.npy",
+   "bytes": 17399936,
+   "sha256": "f750bf63c3a2737fea2af308186d1e7267c6bda23f1c208bd75a9afdcdb75343"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_18.npy",
+   "bytes": 11796608,
+   "sha256": "769c44e803de31b3b4324aa318bf80cd2422c171e420b05ce945c990593d06d9"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_19.npy",
+   "bytes": 13566080,
+   "sha256": "e1a34ac4b119eb9957ae1b818c857a8a79cead300b76063a93650de46e07e72a"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_20.npy",
+   "bytes": 10911872,
+   "sha256": "17aa9f5f76989ee9647313975edaaf392349b9d49781f7e4db52ac51a8c48b50"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_21.npy",
+   "bytes": 5603456,
+   "sha256": "fc1298d953711660f54e0477bea3b8894f4e5adbb8c8deccb523b438decc976b"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_22.npy",
+   "bytes": 5013632,
+   "sha256": "16169b9fc3fad0798bba53e7e1c31638988cc04f44a5093dbe7e6b9fef7b6c5d"
+  },
+  {
+   "path": "datasets/APAVA/Feature/feature_23.npy",
+   "bytes": 589952,
+   "sha256": "80e733793efce6d9998b9cfb8502d4b5bfe6711784910c79865dbeface709253"
+  },
+  {
+   "path": "datasets/APAVA/Label/label.npy",
+   "bytes": 496,
+   "sha256": "57d98d5207e300999428ed0951f54bb4ef29f9ab67a547feedd07d35ed6da1f7"
+  }
+ ],
+ "REFED": [
+  {
+   "path": "datasets/refed/refed_all.pkl",
+   "bytes": 1602485024,
+   "sha256": "8fa8055e648b7345fc881078c46df475232663874d408be3fdcc60d2581aafa6"
+  }
+ ],
+ "SleepEDF": [
+  {
+   "path": "datasets/sleepedf/sleepedf_all.pkl",
+   "bytes": 894792104,
+   "sha256": "712427d757d6030c27ebdaae9de633da9a2682ced535eedf3c7d852053bb20e8"
+  }
+ ]
+}

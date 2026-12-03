@@ -30,4 +30,6 @@ MOMENT-1-small-hf/
 logs/
 styleprior_workpack/
 repo_readme_snapshot.txt
+runs/
+/revision/*.zip
 *.tar.gz

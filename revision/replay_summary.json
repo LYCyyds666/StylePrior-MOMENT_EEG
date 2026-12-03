@@ -1,0 +1,29 @@
+[
+ {
+  "dataset": "APAVA",
+  "seed": 2025,
+  "fold": 0,
+  "rows_outside": 1,
+  "class_changes": 0,
+  "historical_probability_gate": "HELD",
+  "current_device_max_abs_error": 0
+ },
+ {
+  "dataset": "SleepEDF",
+  "seed": 2025,
+  "fold": 0,
+  "rows_outside": 3,
+  "class_changes": 0,
+  "historical_probability_gate": "HELD",
+  "current_device_max_abs_error": 0
+ },
+ {
+  "dataset": "REFED",
+  "seed": 2025,
+  "fold": 0,
+  "rows_outside": 3,
+  "class_changes": 0,
+  "historical_probability_gate": "HELD",
+  "current_device_max_abs_error": 0
+ }
+]
